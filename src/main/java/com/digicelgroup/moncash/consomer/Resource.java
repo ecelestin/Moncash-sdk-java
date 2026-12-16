@@ -2,6 +2,7 @@ package com.digicelgroup.moncash.consomer;
 
 import com.digicelgroup.moncash.APIContext;
 import com.digicelgroup.moncash.credential.OAuthTokenCredential;
+import com.digicelgroup.moncash.credential.Oauth;
 import com.digicelgroup.moncash.exception.MonCashRestException;
 import com.digicelgroup.moncash.http.Constants;
 import com.digicelgroup.moncash.http.HttpConnection;
@@ -21,7 +22,7 @@ public abstract class Resource extends Model{
 
     private Map<String, String> configurationMap = new HashMap<String, String>();
     private long timestamp;
-    private String status;
+    private Integer status;
     private String path;
     private String error;
     private String message;
@@ -35,11 +36,11 @@ public abstract class Resource extends Model{
         this.timestamp = timestamp;
     }
 
-    public String getStatus() {
+    public Integer getStatus() {
         return status;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(Integer status) {
         this.status = status;
     }
 
@@ -92,7 +93,12 @@ public abstract class Resource extends Model{
         HttpConnection httpConnection = new HttpConnection();
         httpConnection.setUrl(this.configurationMap.get(Constants.URL_KEY));
         httpConnection.setMethod(this.configurationMap.get(Constants.METHOD_KEY));
-        httpConnection.addHeader(Constants.HTTP_AUTHORIZATION_HEADER, apiContext.getAccessToken());
+        String accessToken = apiContext.getAccessToken();
+        //if(accessToken!=null) {
+            httpConnection.addHeader(Constants.HTTP_AUTHORIZATION_HEADER, accessToken);
+       // }else {
+       //     return new GsonBuilder().create().fromJson(apiContext.getCredential().getOauth().toJSON(), tClass);
+       // }
         httpConnection.addHeader(Constants.HTTP_CONTENT_TYPE_HEADER, Constants.HTTP_APPLICATION_JSON);
         httpConnection.addHeader(Constants.HTTP_ACCEPT_HEADER, Constants.HTTP_APPLICATION_JSON);
 

@@ -26,6 +26,8 @@ public class OAuthTokenCredential {
 
     private String clientSecret;
 
+    private Oauth oauth;
+
 
 
     private Map<String, String> configurationMap = new HashMap<String, String>();
@@ -44,7 +46,7 @@ public class OAuthTokenCredential {
         return (this.clientID != null) && (this.clientSecret != null);
     }
 
-    private synchronized Oauth generateAccessToken() throws MonCashRestException {
+    private synchronized void generateAccessToken() throws MonCashRestException {
 
         HttpEntity entity;
         try {
@@ -63,13 +65,7 @@ public class OAuthTokenCredential {
         httpConnection.setEntity(entity);
         String jsonResponse = httpConnection.execute();
         Gson gson = new GsonBuilder().setPrettyPrinting().create();
-        Oauth oauth = gson.fromJson(jsonResponse, Oauth.class);
-        if(oauth.getAccess_token()==null || oauth.getAccess_token().compareTo("")==0){
-            throw new MonCashRestException(oauth.toJSON());
-        }
-        return oauth;
-
-
+        this.oauth = gson.fromJson(jsonResponse, Oauth.class);
     }
 
     private String generateBase64String(String clientCredentials) throws MonCashRestException {
@@ -90,9 +86,15 @@ public class OAuthTokenCredential {
     }
 
     public String getAuthorizationOauth() throws MonCashRestException {
-        Oauth oauth = this.generateAccessToken();
-        return oauth.getToken_type()+" "+oauth.getAccess_token();
+        generateAccessToken();
+        return oauth.getAccess_token()!=null?this.oauth.getToken_type()+" "+oauth.getAccess_token():null;
     }
 
+    public Oauth getOauth() {
+        return oauth;
+    }
 
+    public void setOauth(Oauth oauth) {
+        this.oauth = oauth;
+    }
 }

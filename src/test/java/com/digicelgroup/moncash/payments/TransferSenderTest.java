@@ -16,19 +16,19 @@ public class TransferSenderTest {
     public void send() throws Exception {
         APIContext apiContext = new APIContext(CredentialTest.CLIENT_ID, CredentialTest.CLIENT_SECRET, Constants.SANDBOX);
         TransferRequest transferRequest = new TransferRequest();
-        transferRequest.setAmount(22);
+        transferRequest.setAmount(500);
         transferRequest.setReceiver("50938662809");
         transferRequest.setDesc("Test");
         transferRequest.setReference(System.nanoTime()+"");
         TransferSender transferSender = TransferSender.build().execute(apiContext, TransferSender.class, transferRequest);
-        if(transferSender.getStatus() !=null && transferSender.getStatus().compareTo(HttpStatus.SC_OK+"")==0){
+        if(transferSender.getStatus() !=null && transferSender.getStatus().compareTo(HttpStatus.SC_OK)==0){
             logger.info("Transaction");
             logger.info(transferSender.getTransfer().getMessage());
             logger.info("transactio_id="+transferSender.getTransfer().getTransaction_id());
             logger.info("Receiver="+transferSender.getTransfer().getReceiver());
             logger.info("amount="+transferSender.getTransfer().getAmount()+"");
         } else {
-            logger.info(transferSender.getStatus());
+            logger.info(transferSender.getStatus()+"");
             logger.info(transferSender.getError());
             logger.info(transferSender.getError_description());
             logger.info(transferSender.getMessage());

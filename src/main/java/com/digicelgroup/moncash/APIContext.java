@@ -34,7 +34,7 @@ public class APIContext {
         this.mode = mode;
     }
 
-    public String getAccessToken() {
+    public String getAccessToken() throws MonCashRestException {
         String url = "";
         if(this.getMode().compareTo(Constants.SANDBOX)==0){
             url = Constants.REST_SANDBOX_ENDPOINT+Constants.OAUTH_TOKEN_URI;
@@ -45,13 +45,7 @@ public class APIContext {
         }
         this.credential.addConfiguration(Constants.URL_KEY, url);
         this.credential.addConfiguration(Constants.METHOD_KEY, HttpMethod.POST.name());
-        try {
-
-            return this.credential.getAuthorizationOauth();
-        }catch (MonCashRestException ex){
-            return null;
-        }
-
+        return this.credential.getAuthorizationOauth();
     }
 
 }
