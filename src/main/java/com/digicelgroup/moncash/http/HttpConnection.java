@@ -1,17 +1,16 @@
 package com.digicelgroup.moncash.http;
 
 import com.digicelgroup.moncash.exception.MonCashRestException;
-import jdk.nashorn.internal.parser.JSONParser;
 import org.apache.http.Header;
 import org.apache.http.HttpClientConnection;
 import org.apache.http.HttpEntity;
 import org.apache.http.client.methods.CloseableHttpResponse;
+import org.apache.http.client.methods.HttpGet;
 import org.apache.http.client.methods.HttpPost;
 import org.apache.http.entity.StringEntity;
 import org.apache.http.impl.client.CloseableHttpClient;
 import org.apache.http.impl.client.HttpClients;
 import org.apache.http.util.EntityUtils;
-import sun.net.www.http.HttpClient;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -83,7 +82,7 @@ public class HttpConnection {
         if(HttpMethod.POST.name().compareTo(this.method)==0) {
             return this.executePost();
         }else if(HttpMethod.GET.name().compareTo(this.method)==0){
-            return this.executePost();
+            return this.executeGet();
         } else{
             throw new IllegalArgumentException("method must be one in this list "+ Arrays.asList(HttpMethod.values()));
         }
@@ -98,6 +97,22 @@ public class HttpConnection {
             }
             httpPost.setEntity(this.entity);
             CloseableHttpResponse httpResponse = this.httpClient.execute(httpPost);
+            String response = EntityUtils.toString(httpResponse.getEntity());
+            return response;
+        } catch (IOException e) {
+            throw new MonCashRestException(e.getMessage(), e.getCause());
+        }
+
+    }
+
+    private String executeGet() throws MonCashRestException {
+        try {
+            HttpGet httpGet = new HttpGet(this.getUrl());
+            Set<String> keys = header.keySet();
+            for (String key : keys) {
+                httpGet.addHeader(key, header.get(key));
+            }
+            CloseableHttpResponse httpResponse = this.httpClient.execute(httpGet);
             String response = EntityUtils.toString(httpResponse.getEntity());
             return response;
         } catch (IOException e) {

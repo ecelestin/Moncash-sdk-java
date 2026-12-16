@@ -1,0 +1,7 @@
+# Identifiants locaux (ne jamais commiter)
+.env
+.env.*
+!.env.example
+
+# Build
+target/

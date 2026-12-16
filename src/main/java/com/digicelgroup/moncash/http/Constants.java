@@ -22,6 +22,11 @@ public class Constants {
 
     public static final String TRANSFER_URI = "/v1/Transfert";
 
+    public static final String PrefundedBalance_URI = "/v1/PrefundedBalance";
+    public static final String CustomerStatus_URI = "/v1/CustomerStatus";
+
+    public static final String PREFUNDED_TRANSACTION_STATUS_URI = "/v1/PrefundedTransactionStatus";
+
     public static final String REST_SANDBOX_ENDPOINT = "https://sandbox.moncashbutton.digicelgroup.com/Api";
 
     public static final String REST_LIVE_ENDPOINT = "https://moncashbutton.digicelgroup.com/Api";
