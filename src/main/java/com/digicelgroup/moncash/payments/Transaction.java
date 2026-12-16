@@ -10,6 +10,8 @@ public class Transaction {
     private String payer;
     private double cost;
     private String error;
+    /** Only set in /v1/Bulk/RetrieveOrderPayment results (1 = successful payment). */
+    private Integer status;
 
     public String getReference() {
         return reference;
@@ -57,5 +59,18 @@ public class Transaction {
 
     public void setError(String error) {
         this.error = error;
+    }
+
+    public Integer getStatus() {
+        return status;
+    }
+
+    public void setStatus(Integer status) {
+        this.status = status;
+    }
+
+    /** False when the payment was not found (error "NOT_FOUND"). */
+    public boolean isFound() {
+        return error == null;
     }
 }

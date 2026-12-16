@@ -132,4 +132,34 @@ public class ResponseMappingTest {
         assertEquals(29814021.18, b.getBalance().getBalance(), 0.001);
         assertEquals("successful", b.getBalance().getMessage());
     }
+
+    @Test
+    public void bulkRetrieveOrderPayment() {
+        // Shape produced by moncash-api ApiController#ordersPayment
+        String json = "{\"path\":\"/Api/v1/Bulk/RetrieveOrderPayment\",\"status\":200,\"timestamp\":1732205962423,"
+                + "\"payments\":[{\"status\":1,\"reference\":\"order-1\",\"message\":\"successful\","
+                + "\"transaction_id\":\"12874820\",\"payer\":\"50937007294\",\"cost\":10},"
+                + "{\"reference\":\"order-2\",\"error\":\"NOT_FOUND\",\"message\":\"Transaction Not Found\"}]}";
+        BulkPaymentCapture b = gson.fromJson(json, BulkPaymentCapture.class);
+        assertEquals(Integer.valueOf(200), b.getStatus());
+        assertEquals(2, b.getPayments().size());
+
+        Transaction found = b.getPayments().get(0);
+        assertTrue(found.isFound());
+        assertEquals(Integer.valueOf(1), found.getStatus());
+        assertEquals("12874820", found.getTransaction_id());
+        assertEquals(10.0, found.getCost(), 0.0);
+
+        Transaction missing = b.getPayments().get(1);
+        assertFalse(missing.isFound());
+        assertEquals("order-2", missing.getReference());
+        assertEquals("NOT_FOUND", missing.getError());
+    }
+
+    @Test
+    public void bulkRequestBody() {
+        JsonObject body = new JsonParser().parse(gson.toJson(new OrderIds("a", "b"))).getAsJsonObject();
+        assertEquals(2, body.getAsJsonArray("orders").size());
+        assertEquals("a", body.getAsJsonArray("orders").get(0).getAsString());
+    }
 }

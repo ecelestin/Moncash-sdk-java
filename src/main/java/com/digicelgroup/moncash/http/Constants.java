@@ -20,6 +20,8 @@ public class Constants {
 
     public static final String PAYMENT_ORDER_URI = "/v1/RetrieveOrderPayment";
 
+    public static final String BULK_PAYMENT_ORDER_URI = "/v1/Bulk/RetrieveOrderPayment";
+
     public static final String TRANSFER_URI = "/v1/Transfert";
 
     public static final String PrefundedBalance_URI = "/v1/PrefundedBalance";
